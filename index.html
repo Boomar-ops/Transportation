@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Boomar Transfers Cancún</title>
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+
+
+  <!-- NAV -->
+  <header>
+    <div class="container nav">
+      <div class="logo">BOOMAR TRANSFERS CANCÚN</div>
+      <nav>
+        <a href="index.html">Inicio</a>
+        <a href="quienes-somos.html">Quiénes Somos</a>
+        <a href="blog.html">Blog</a>
+        <a href="contacto.html">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <!-- Imagen de fondo -->
+    <img src="images/hero.jpg" alt="Cancún" class="hero-bg">
+
+    <div class="hero-content">
+      <h1>TRANSPORTACIÓN PRIVADA EN CANCÚN</h1>
+      <p>Rápida, Segura y Confiable</p>
+
+      <!-- FORMULARIO -->
+      <form id="whatsapp-form" class="booking-form">
+        <div class="trip-type">
+          <label><input type="radio" name="tipo" value="One Way" checked> One Way</label>
+          <label><input type="radio" name="tipo" value="Round Trip"> Round Trip</label>
+        </div>
+
+        <input type="date" name="fecha" required>
+        <input type="time" name="hora" required>
+        <input type="text" name="from" placeholder="Desde..." required>
+        <input type="text" name="to" placeholder="Hasta..." required>
+
+        <button type="submit" class="btn btn-primary">Cotiza</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="social">
+      <a href="https://www.instagram.com/boomar_transferscancun?igsh=MXh6ZnI1aXY2cGxsOA==" target="_blank">Instagram</a>
+      <a href="https://www.facebook.com/share/1Ai9TwU9L4/" target="_blank">Facebook</a>
+      <a href="https://www.tripadvisor.com.mx/Attraction_Review-g14977043-d27997949-Reviews-Boomar_Transfers-Benito_Juarez_Municipality_Yucatan_Peninsula.html" target="_blank">TripAdvisor</a>
+    </div>
+  </footer>
+
+  <!-- SCRIPT para WhatsApp -->
+  <script>
+  (function() {
+    document.addEventListener('DOMContentLoaded', function() {
+      const formElement = document.getElementById('whatsapp-form');
+      if (!formElement) return;
+
+      formElement.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const tipoTraslado = formElement.tipo.value;
+        const fecha = formElement.fecha.value;
+        const hora = formElement.hora.value;
+        const origen = formElement.from.value;
+        const destino = formElement.to.value;
+
+        const mensaje = `Hola, quiero reservar un traslado:
+Tipo: ${tipoTraslado}
+Fecha: ${fecha}
+Hora: ${hora}
+De: ${origen}
+A: ${destino}`;
+
+const url ="https://wa.me/529983190693?text=${encodeURIComponent(mensaje)}";
+window.open(url,'_blank');
+      });
+    });
+  })();
+  </script>
+
+</body>
+</html>
